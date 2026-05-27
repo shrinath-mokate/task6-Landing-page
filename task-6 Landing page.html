@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<style>
+    * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+}
+
+/* Header */
+
+header {
+  background-color: #333;
+  color: white;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 15px 40px;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 20px;
+}
+
+nav a:hover {
+  color: orange;
+}
+
+/* Hero Section */
+
+.hero {
+  height: 90vh;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  text-align: center;
+
+  background: linear-gradient(to right,blue, #00c6ff);
+
+  color: white;
+}
+
+.hero-content h1 {
+  font-size: 50px;
+  margin-bottom: 20px;
+}
+
+.hero-content p {
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+.hero-content button {
+  padding: 12px 20px;
+  border: none;
+  background: orange;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.hero-content button:hover {
+  background: darkorange;
+}
+
+/* Features */
+
+.features {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+
+  padding: 50px 20px;
+  background-color: #f4f4f4;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  width: 250px;
+
+  text-align: center;
+
+  border-radius: 10px;
+
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* Contact */
+
+.contact {
+  padding: 50px 20px;
+  text-align: center;
+}
+
+.contact form {
+  max-width: 400px;
+  margin: auto;
+
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.contact input {
+  padding: 12px;
+  font-size: 16px;
+}
+
+.contact button {
+  padding: 12px;
+  border: none;
+
+  background: #007bff;
+  color: white;
+
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.contact button:hover {
+  background: #0056b3;
+}
+
+h2{margin-bottom: 20px;}
+
+/* Footer */
+
+footer {
+  background: #333;
+  color: white;
+  text-align: center;
+  padding: 15px;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+
+  header {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .features {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero-content h1 {
+    font-size: 35px;
+  }
+
+}
+</style>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Landing Page Clone</title>
+ 
+</head>
+<body>
+
+  <!-- Header -->
+
+  <header>
+
+    <div class="logo">
+      MyCompany
+    </div>
+
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">About</a>
+      <a href="#">Services</a>
+      <a href="#">Contact</a>
+    </nav>
+
+  </header>
+
+  <!-- Hero Section -->
+
+  <section class="hero">
+
+    <div class="hero-content">
+
+      <h1>Build Modern Websites</h1>
+
+      <p>
+        Create responsive and attractive websites using HTML, CSS, and JavaScript.
+      </p>
+
+      <button id="learnBtn">
+        Learn More
+      </button>
+
+    </div>
+
+  </section>
+
+  <!-- Features -->
+
+  <section class="features">
+
+    <div class="card">
+      <h2>HTML</h2>
+      <p>Structure your webpage properly.</p>
+    </div>
+
+    <div class="card">
+      <h2>CSS</h2>
+      <p>Design beautiful layouts and styles.</p>
+    </div>
+
+    <div class="card">
+      <h2>JavaScript</h2>
+      <p>Add interactivity to websites.</p>
+    </div>
+
+  </section>
+
+  <!-- Contact Form -->
+
+  <section class="contact">
+
+    <h2>Contact Us</h2>
+
+    <form id="contactForm">
+
+      <input 
+        type="text"
+        id="name"
+        placeholder="Enter your name"
+      >
+
+      <input 
+        type="email"
+        id="email"
+        placeholder="Enter your email"
+      >
+
+      <button type="submit">
+        Submit
+      </button>
+
+    </form>
+
+  </section>
+
+  <!-- Footer -->
+
+  <footer>
+    <p>© 2026 MyCompany | All Rights Reserved</p>
+  </footer>
+
+
+
+
+  <script>
+
+    const learnBtn = document.getElementById("learnBtn");
+
+learnBtn.addEventListener("click", () => {
+  alert("Welcome to Front-End Development!");
+});
+
+// Contact Form Validation
+
+const contactForm = document.getElementById("contactForm");
+
+contactForm.addEventListener("submit", (event) => {
+
+  event.preventDefault();
+
+  const name = document.getElementById("name").value;
+  const email = document.getElementById("email").value;
+
+  if (name === "" || email === "") {
+
+    alert("Please fill all fields!");
+
+  } else {
+
+    alert("Form submitted successfully!");
+
+    contactForm.reset();
+  }
+
+});
+  </script>
+
+</body>
+</html>
